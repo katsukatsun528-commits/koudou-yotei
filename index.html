@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>行動予定</title>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="行動予定">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#1f6f8b">
+<style>
+:root{--bg:#fff;--fg:#1c1f23;--sub:#66707a;--line:#dfe3e8;--card:#fff;--pri:#1f6f8b;--soft:#eef5f8;--off:#d9dde3;--on:#cfeedd}
+[data-theme=gray]{--bg:#eceef1;--card:#f8f9fa;--soft:#e2eaee}
+[data-theme=black]{--bg:#000;--fg:#e8eaed;--sub:#9aa3ad;--line:#2c3036;--card:#14161a;--soft:#12262d;--pri:#3b9bbd;--off:#3a3f46;--on:#1d4a35}
+@media(prefers-color-scheme:dark){[data-theme=auto]{--bg:#000;--fg:#e8eaed;--sub:#9aa3ad;--line:#2c3036;--card:#14161a;--soft:#12262d;--pri:#3b9bbd;--off:#3a3f46;--on:#1d4a35}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:90px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 12px 6px}
+#ver{text-align:right;font-size:11px;color:var(--sub);padding-top:4px}
+.hrow{display:flex;align-items:center;gap:6px}
+#ttl{flex:1;font-size:18px;font-weight:700;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{border:0;background:none;font-size:22px;color:var(--pri);min-width:44px;height:44px;cursor:pointer}
+main{padding:10px 12px}
+button{font:inherit}
+.btn{border:1px solid var(--pri);background:var(--card);color:var(--pri);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.btn.p{background:var(--pri);color:#fff}
+.btn.d{border-color:#c0392b;color:#c0392b}
+.btn.s{min-height:36px;padding:4px 10px;font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer}
+.ct{font-weight:700}.cs{font-size:13px;color:var(--sub)}
+.empty{color:var(--sub);text-align:center;padding:30px 0}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:8px}
+.tab{flex:1;text-align:center;padding:10px 0;border:0;background:none;color:var(--sub);font-weight:700;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
+.tab.on{color:var(--pri);border-color:var(--pri)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:20px;padding:6px 12px;min-height:38px;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.gwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.grow{display:flex;min-width:max-content;border-bottom:1px solid var(--line)}
+.gname{position:sticky;left:0;z-index:5;flex:none;width:100px;background:var(--soft);padding:6px 6px;font-size:13px;font-weight:700;border-right:1px solid var(--line);overflow:hidden;word-break:break-all}
+.gtl{position:relative;flex:none;align-self:stretch}
+.ghd .gtl{height:24px}
+.gs{font-size:11px;font-weight:400;color:var(--sub);line-height:1.3}
+.gz{color:var(--pri);display:flex;align-items:center}
+.zb{position:absolute;top:0;height:100%;opacity:.28;pointer-events:none}
+.zl{position:absolute;top:3px;height:24px;border-radius:5px;font-size:12px;line-height:24px;padding:0 6px;color:#1c1f23;font-weight:700;white-space:nowrap;cursor:pointer;box-sizing:border-box}
+.grows{position:relative;min-width:max-content}.grows .grow{position:relative;z-index:1}
+.zov{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
+.zv{position:absolute;top:4px;width:14px;writing-mode:vertical-rl;text-orientation:upright;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--fg);opacity:.75;white-space:nowrap}
+.co{position:absolute;height:18px;line-height:16px;font-size:12px;padding:0 4px;background:var(--card);color:var(--fg);border:1.5px solid;border-radius:4px;white-space:nowrap;cursor:pointer;z-index:3}
+.cl{position:absolute;width:0;border-left:1.5px solid;pointer-events:none;z-index:2}
+.nt{padding:6px 2px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.nt:last-child{border:0}
+.ghd .gtl span{position:absolute;top:0;font-size:11px;color:var(--sub);border-left:1px solid var(--line);padding-left:3px;height:24px;line-height:24px}
+.gbody{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px)}
+.band{position:absolute;bottom:0;height:100%;pointer-events:none;font-size:10px;color:#1d6b45;padding:0 3px;display:flex;align-items:flex-end;overflow:hidden;white-space:nowrap}
+.band.work{background:var(--on)}.band.off{background:var(--off);color:var(--fg);align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.bar2{position:absolute;height:28px;border-radius:6px;color:#fff;font-size:12px;line-height:28px;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:8px 0}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:3px}
+.dh{font-weight:700;margin:12px 0 4px;color:var(--pri)}
+.li{display:flex;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.li .t{flex:none;width:92px;font-size:13px;color:var(--sub)}
+.kb{display:inline-block;color:#fff;border-radius:4px;padding:0 6px;font-size:12px;margin-right:4px}
+table.sf{border-collapse:collapse;min-width:100%}
+.sfw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.sf th,.sf td{border:1px solid var(--line);padding:0;text-align:center;font-size:13px}
+.sf th{background:var(--soft);padding:6px 8px;white-space:nowrap}
+.sf th.n,.sf td.n{position:sticky;left:0;background:var(--soft);z-index:2;min-width:64px;font-weight:700;padding:6px}
+.sf td button{width:100%;min-width:66px;min-height:48px;border:0;background:none;color:var(--fg);font-size:12px;cursor:pointer}
+.sf .w{background:var(--on)}.sf .o{background:var(--off);font-weight:700}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:32px;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:30;align-items:center;justify-content:center;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+#ov2{z-index:60;align-items:center}
+.pn{background:var(--bg);color:var(--fg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+#ov2 .pn{border-radius:16px;width:calc(100% - 32px)}
+.pn h3{margin:0 0 10px}
+.pn label{display:block;font-size:13px;color:var(--sub);margin-top:10px}
+.pn input,.pn select,.pn textarea{display:block;width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;min-height:44px;margin-top:3px}
+.row2{display:flex;gap:10px}.row2>label{flex:1}
+.btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.btns .btn{flex:1}
+.err{color:#c0392b;font-size:14px;min-height:20px;margin-top:6px}
+.mrow{display:flex;gap:6px;align-items:flex-start;padding-bottom:8px;border-bottom:1px dashed var(--line)}.mrow input{margin-top:6px}.mrow .btn{margin-top:6px;flex:none;min-width:44px;padding:4px}
+.mrow.del input{text-decoration:line-through;opacity:.5}
+.note{font-size:13px;color:var(--sub)}
+.warn{background:#fff4e5;color:#7a4a00;border:1px solid #e8a33d;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:14px}
+[data-theme=black] .warn{background:#3a2a10;color:#ffd9a0}
+.sec{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px}
+.sec h4{margin:0 0 8px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;border-radius:20px;padding:8px 16px;font-size:14px;z-index:90;display:none;max-width:90%}
+</style>
+</head>
+<body>
+<header>
+  <div id="ver"></div>
+  <div class="hrow"><button class="ib" id="back" data-act="back" aria-label="戻る">‹</button><h1 id="ttl">行動予定</h1><button class="ib" id="gear" data-act="gear" aria-label="設定">⚙︎</button></div>
+</header>
+<main id="app"></main>
+<button id="fab" data-act="fab" aria-label="追加">＋</button>
+<div class="ov" id="ov"><div class="pn" id="pn"></div></div>
+<div class="ov" id="ov2"><div class="pn" id="pn2"></div></div>
+<div id="toast"></div>
+<input type="file" id="rfile" accept=".json,application/json" style="display:none">
+<script>
+/*CORE-START*/
+const VER='v1.0',VDATE='2026-12-17';
+const KINDS=[{n:'移動',c:'#d98a1f'},{n:'作業',c:'#1f6f8b'},{n:'会議',c:'#7a5ea8'},{n:'休憩',c:'#7d8f69'},{n:'その他',c:'#6b7280'}];
+const KCOL=Object.fromEntries(KINDS.map(k=>[k.n,k.c]));
+const ZCOL={'黄':'#f6c945','赤':'#e8686a','青':'#5aa9e6','緑':'#6cc08b','灰':'#9aa3ad'};
+const CN='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+const cn=n=>n<=20?CN[n-1]:'('+n+')';
+const needPx=e=>(e.kind+' '+(e.title||'')).length*12+14;
+const WD=['日','月','火','水','木','金','土'];
+const p2=n=>String(n).padStart(2,'0');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const isShift=e=>e.kind==='出勤'||e.kind==='公休';
+function pd(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function ds(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function addDays(s,n){const d=pd(s);d.setDate(d.getDate()+n);return ds(d);}
+function dayList(sh){return Array.from({length:sh.days},(_,i)=>addDays(sh.start,i));}
+function fLong(s){const d=pd(s);return d.getFullYear()+'/'+p2(d.getMonth()+1)+'/'+p2(d.getDate())+'('+WD[d.getDay()]+')';}
+function fShort(s){const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')';}
+const tm=t=>{const a=t.split(':').map(Number);return a[0]*60+a[1];};
+const mt=n=>p2(Math.floor(n/60))+':'+p2(n%60);
+function lanes(list){
+  const ends=[],map=new Map();
+  [...list].sort((a,b)=>tm(a.start)-tm(b.start)).forEach(e=>{
+    let i=ends.findIndex(x=>x<=tm(e.start));
+    if(i<0){i=ends.length;ends.push(0);}
+    ends[i]=tm(e.end);map.set(e.id,i);
+  });
+  return {n:Math.max(1,ends.length),map};
+}
+function range(sh){const d=dayList(sh);return sh.days>1?fLong(d[0])+' 〜 '+fLong(d[d.length-1]):fLong(d[0]);}
+
+/* ---------- Excel(.xlsx) 自前書き出し（外部ライブラリなし） ---------- */
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function zip(files){
+  let off=0;const parts=[],cd=[];
+  for(const f of files){
+    const nm=new TextEncoder().encode(f.name),d=f.data,crc=crc32(d);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);
+    lh.setUint32(14,crc,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);
+    ch.setUint32(16,crc,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nm);
+    off+=30+nm.length+d.length;
+  }
+  const cs=cd.reduce((a,b)=>a+b.length,0);
+  const en=new DataView(new ArrayBuffer(22));
+  en.setUint32(0,0x06054b50,true);en.setUint16(8,files.length,true);en.setUint16(10,files.length,true);en.setUint32(12,cs,true);en.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(en.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xesc=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function colL(n){let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
+class Sh{
+  constructor(name){this.name=name;this.c={};this.cols=[];this.mg=[];this.rh={};this.maxR=0;this.maxC=0;}
+  set(r,c,v,s){this.c[r+','+c]={v,s:s||0};if(r>this.maxR)this.maxR=r;if(c>this.maxC)this.maxC=c;}
+  merge(r1,c1,r2,c2){this.mg.push(colL(c1)+(r1+1)+':'+colL(c2)+(r2+1));}
+  xml(){
+    let rows='';
+    for(let r=0;r<=this.maxR;r++){
+      let cs='';
+      for(let c=0;c<=this.maxC;c++){
+        const x=this.c[r+','+c];if(!x)continue;
+        const ref=colL(c)+(r+1);
+        if(typeof x.v==='number')cs+='<c r="'+ref+'" s="'+x.s+'"><v>'+x.v+'</v></c>';
+        else if(x.v===''||x.v==null)cs+='<c r="'+ref+'" s="'+x.s+'"/>';
+        else cs+='<c r="'+ref+'" s="'+x.s+'" t="inlineStr"><is><t xml:space="preserve">'+xesc(x.v)+'</t></is></c>';
+      }
+      const ht=this.rh[r]?' ht="'+this.rh[r]+'" customHeight="1"':'';
+      if(cs||ht)rows+='<row r="'+(r+1)+'"'+ht+'>'+cs+'</row>';
+    }
+    const cols=this.cols.length?'<cols>'+this.cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols>':'';
+    const mg=this.mg.length?'<mergeCells count="'+this.mg.length+'">'+this.mg.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'';
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+colL(this.maxC)+(this.maxR+1)+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+cols+'<sheetData>'+rows+'</sheetData>'+mg+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  }
+}
+function stylesXml(){
+  const F='<name val="Meiryo UI"/>';
+  const fonts=['<font><sz val="10"/>'+F+'</font>','<font><b/><sz val="14"/>'+F+'</font>','<font><b/><sz val="10"/><color rgb="FFFFFFFF"/>'+F+'</font>','<font><b/><sz val="10"/>'+F+'</font>','<font><sz val="9"/><color rgb="FFFFFFFF"/>'+F+'</font>','<font><sz val="9"/><color rgb="FF1D6B45"/>'+F+'</font>','<font><sz val="9"/><color rgb="FF444444"/>'+F+'</font>'];
+  const fc=['','','FF1F6F8B','FFCFEEDD','FFD9DDE3','FFD98A1F','FF1F6F8B','FF7A5EA8','FF7D8F69','FF6B7280','FFE6F1F5','FFFFE9A8','FFFFF6D6'];
+  const fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'];
+  for(let i=2;i<fc.length;i++)fills.push('<fill><patternFill patternType="solid"><fgColor rgb="'+fc[i]+'"/><bgColor indexed="64"/></patternFill></fill>');
+  const bc='<color rgb="FFBFC5CC"/>';
+  const borders=['<border><left/><right/><top/><bottom/><diagonal/></border>','<border><left style="thin">'+bc+'</left><right style="thin">'+bc+'</right><top style="thin">'+bc+'</top><bottom style="thin">'+bc+'</bottom><diagonal/></border>'];
+  const al={'':'','center':'<alignment horizontal="center" vertical="center"/>','left':'<alignment horizontal="left" vertical="center"/>','wrap':'<alignment vertical="top" wrapText="1"/>'};
+  const xfs=[[0,0,0,''],[1,0,0,''],[2,2,1,'center'],[3,0,1,'left'],[0,0,1,''],[5,3,1,''],[6,4,1,''],[4,5,1,''],[4,6,1,''],[4,7,1,''],[4,8,1,''],[4,9,1,''],[0,0,1,'wrap'],[3,10,0,''],[0,0,1,'center'],[6,11,1,''],[0,12,1,'']];
+  const x=xfs.map(a=>'<xf numFmtId="0" fontId="'+a[0]+'" fillId="'+a[1]+'" borderId="'+a[2]+'" xfId="0" applyFont="1" applyFill="1" applyBorder="1"'+(a[3]?' applyAlignment="1">'+al[a[3]]+'</xf>':'/>')).join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="'+fonts.length+'">'+fonts.join('')+'</fonts><fills count="'+fills.length+'">'+fills.join('')+'</fills><borders count="2">'+borders.join('')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+xfs.length+'">'+x+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+}
+const KXF={'移動':7,'作業':8,'会議':9,'休憩':10,'その他':11};
+function buildXlsx(list){
+  const used=new Set();
+  const nm=b=>{b=String(b).replace(/[\[\]:*?\/\\]/g,'').slice(0,28)||'sheet';let n=b,i=2;while(used.has(n.toLowerCase())){n=b.slice(0,25)+'_'+(i++);}used.add(n.toLowerCase());return n;};
+  const sheets=[];
+  const ov=new Sh(nm('全体一覧'));sheets.push(ov);
+  ov.cols=[30,16,34,10,8,40];
+  ov.set(0,0,'行動予定 全体一覧',1);ov.set(1,0,'出力日: '+fLong(ds(new Date())),0);
+  ['予定表','対象','期間','メンバー数','予定数','メンバー'].forEach((h,i)=>ov.set(3,i,h,2));
+  list.forEach((sh,i)=>{
+    const r=4+i;
+    ov.set(r,0,sh.title,12);ov.set(r,1,sh.target||'',12);ov.set(r,2,range(sh),12);
+    ov.set(r,3,sh.members.length,14);ov.set(r,4,sh.entries.filter(e=>!isShift(e)).length,14);ov.set(r,5,sh.members.map(m=>m.name).join('、'),12);
+  });
+  list.forEach((sh,i)=>{
+    const g=new Sh(nm((i+1)+'_'+sh.title));sheets.push(g);
+    const OFF=3,slots=(sh.he-sh.hs)*2,base=sh.hs*60,last=OFF+slots-1;
+    g.cols=[12,14,14];for(let k=0;k<slots;k++)g.cols.push(3.3);
+    g.set(0,0,sh.title,1);
+    g.set(1,0,'対象: '+(sh.target||'－')+'　／　期間: '+range(sh),0);
+    let r=3;
+    const sl=(s,t)=>[Math.max(0,Math.floor((tm(s)-base)/30)),Math.min(slots-1,Math.ceil((tm(t)-base)/30)-1)];
+    dayList(sh).forEach(day=>{
+      for(let c=0;c<=last;c++)g.set(r,c,c===0?fLong(day):'',13);r++;
+      g.set(r,0,'メンバー',2);g.set(r,1,'作業',2);g.set(r,2,'業者名',2);
+      for(let h=sh.hs;h<sh.he;h++){const c=OFF+(h-sh.hs)*2;g.set(r,c,h+'時',2);g.set(r,c+1,'',2);g.merge(r,c,r,c+1);}
+      r++;
+      const zs=sh.zones.filter(z=>z.day===day);
+      if(zs.length){
+        g.set(r,0,'全体',3);g.set(r,1,'',3);g.set(r,2,'',3);
+        for(let c=0;c<slots;c++)g.set(r,OFF+c,'',4);
+        zs.forEach(z=>{const a=sl(z.start,z.end);for(let c=a[0];c<=a[1];c++)g.set(r,OFF+c,'',15);if(a[1]>=a[0])g.set(r,OFF+a[0],z.title,15);});
+        g.rh[r]=20;r++;
+      }
+      let nn=0;const notes=[];const r0=r;
+      sh.members.forEach(m=>{
+        const es=sh.entries.filter(e=>e.m===m.id&&e.day===day);
+        const bars=es.filter(e=>!isShift(e)),L=lanes(bars);
+        for(let l=0;l<L.n;l++){
+          g.set(r+l,0,l===0?m.name:'',3);g.set(r+l,1,l===0?(m.work||''):'',3);g.set(r+l,2,l===0?(m.vendor||''):'',3);g.rh[r+l]=20;
+          for(let c=0;c<slots;c++)g.set(r+l,OFF+c,'',4);
+          zs.forEach(z=>{const a=sl(z.start,z.end);for(let c=a[0];c<=a[1];c++)g.set(r+l,OFF+c,'',16);});
+        }
+        es.filter(isShift).forEach(e=>{
+          const off=e.kind==='公休',a=off?[0,slots-1]:sl(e.start,e.end);
+          for(let l=0;l<L.n;l++)for(let c=a[0];c<=a[1];c++)g.set(r+l,OFF+c,'',off?6:5);
+          if(a[1]>=a[0])g.set(r,OFF+a[0],off?'公休':'出勤 '+e.start+'-'+e.end,off?6:5);
+        });
+        bars.forEach(e=>{
+          const a=sl(e.start,e.end),row=r+L.map.get(e.id),n=a[1]-a[0]+1;
+          for(let c=a[0];c<=a[1];c++)g.set(row,OFF+c,'',KXF[e.kind]||11);
+          if(n>0){
+            const lb=e.title||e.kind;
+            if(lb.length>Math.floor(n*3.3/1.6)){nn++;g.set(row,OFF+a[0],cn(nn),KXF[e.kind]||11);notes.push(cn(nn)+' '+m.name+' '+e.start+'-'+e.end+' ['+e.kind+'] '+(e.title||''));}
+            else g.set(row,OFF+a[0],lb,KXF[e.kind]||11);
+          }
+        });
+        r+=L.n;
+      });
+      zs.forEach(z=>{const a=sl(z.start,z.end);if(a[1]<a[0])return;const col=OFF+a[0],cs=[...z.title];let k=0;
+        for(let rr=r0;rr<r&&k<cs.length;rr++){const x=g.c[rr+','+col];if(x&&x.s===16&&x.v==='')g.set(rr,col,cs[k++],16);}});
+      notes.forEach(t=>{g.set(r,0,t,0);r++;});
+      r++;
+    });
+    const t=new Sh(nm((i+1)+'_'+sh.title.slice(0,18)+'_一覧'));sheets.push(t);
+    t.cols=[14,12,14,14,8,28,8,8,18,28];
+    t.set(0,0,sh.title+'（予定一覧）',1);
+    ['日付','メンバー','作業','業者名','種類','内容','開始','終了','場所','メモ'].forEach((hd,k)=>t.set(2,k,hd,2));
+    const mm=Object.fromEntries(sh.members.map(m=>[m.id,m]));
+    const rowsL=sh.entries.map(e=>({d:e.day,s:e.start,v:[fLong(e.day),(mm[e.m]||{}).name||'',(mm[e.m]||{}).work||'',(mm[e.m]||{}).vendor||'',e.kind,e.title||'',e.kind==='公休'?'':e.start,e.kind==='公休'?'':e.end,e.place||'',e.memo||'']}))
+      .concat(sh.zones.map(z=>({d:z.day,s:z.start,v:[fLong(z.day),'全員','','','全体',z.title,z.start,z.end,'','']})));
+    rowsL.sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)).forEach((o,k)=>o.v.forEach((x,c)=>t.set(3+k,c,x,(c===6||c===7)?14:12)));
+  });
+  const enc=s=>new TextEncoder().encode(s);
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const files=[
+    {name:'[Content_Types].xml',data:enc(H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>')},
+    {name:'_rels/.rels',data:enc(H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+    {name:'xl/workbook.xml',data:enc(H+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>')},
+    {name:'xl/_rels/workbook.xml.rels',data:enc(H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')},
+    {name:'xl/styles.xml',data:enc(stylesXml())}
+  ];
+  sheets.forEach((s,i)=>files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:enc(s.xml())}));
+  return zip(files);
+}
+/*XLSX-END*/
+
+/* ---------- 保存（IndexedDB。使えないときだけ localStorage） ---------- */
+const DBN='koudou-yotei';
+let S,idb=null;
+const fresh=()=>({v:1,theme:'white',lastBackup:'',lastBackupAt:'',sheets:[]});
+function norm(o){o.sheets.forEach(s=>{s.zones=s.zones||[];s.entries=s.entries||[];s.members.forEach(m=>{m.work=m.work||'';m.vendor=m.vendor||'';});});if(!o.theme)o.theme='white';o.lastBackup=o.lastBackup||'';o.lastBackupAt=o.lastBackupAt||'';return o;}
+function openDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'));}catch(e){rej(e);}});}
+async function load(){
+  try{
+    idb=await openDB();
+    const v=await new Promise((res,rej)=>{const q=idb.transaction('kv').objectStore('kv').get('state');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});
+    if(v&&v.sheets)return norm(v);
+    return fresh();
+  }catch(e){
+    idb=null;
+    try{const j=localStorage.getItem(DBN);if(j){const o=JSON.parse(j);if(o&&o.sheets)return norm(o);}}catch(_){}
+    return fresh();
+  }
+}
+let saving=Promise.resolve();
+function save(){
+  const bad=()=>toast('保存に失敗しました。バックアップを取ってください');
+  if(idb){saving=saving.then(()=>new Promise((res,rej)=>{const tx=idb.transaction('kv','readwrite');tx.objectStore('kv').put(S,'state');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);})).catch(bad);}
+  else{try{localStorage.setItem(DBN,JSON.stringify(S));}catch(e){bad();}}
+}
+const V={screen:'home',sheetId:null,tab:'gantt',day:null,px:56};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur=()=>S.sheets.find(x=>x.id===V.sheetId);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600);}
+function opts(list,sel){return list.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(sel)?' selected':'')+'>'+esc(o[1])+'</option>').join('');}
+
+/* ---------- 画面 ---------- */
+function render(){
+  document.documentElement.dataset.theme=S.theme==='white'?'':S.theme;
+  $('#ver').textContent=VER+' / '+VDATE;
+  const sh=cur();
+  $('#back').style.visibility=V.screen==='home'?'hidden':'visible';
+  $('#ttl').textContent=V.screen==='home'?'行動予定':V.screen==='settings'?'設定':(sh?sh.title:'');
+  $('#fab').style.display=(V.screen==='settings'||(V.screen==='sheet'&&V.tab==='shift'))?'none':'flex';
+  $('#app').innerHTML=V.screen==='home'?homeH():V.screen==='settings'?settingsH():sheetH(sh);
+}
+function homeH(){
+  const l=S.sheets.map(sh=>'<div class="card" data-act="open" data-id="'+sh.id+'"><div class="ct">'+esc(sh.title)+'</div><div class="cs">'+esc(sh.target||'')+(sh.target?' ・ ':'')+esc(range(sh))+'</div><div class="cs">メンバー '+sh.members.length+'名 ／ 予定 '+sh.entries.filter(e=>!isShift(e)).length+'件</div></div>').join('');
+  return backupWarn()+'<div class="bar"><button class="btn p" data-act="exportAll">Excel出力（全部）</button></div>'+(l||'<p class="empty">予定表がありません。右下の＋で作成します。</p>');
+}
+function backupWarn(){
+  if(!S.sheets.length)return '';
+  const t=S.lastBackupAt?Date.parse(S.lastBackupAt):NaN;
+  const d=isNaN(t)?null:Math.floor((Date.now()-t)/86400000);
+  if(d!==null&&d<14)return '';
+  return '<div class="warn">'+(d===null?'まだバックアップを取っていません。':'最後のバックアップから '+d+'日 たっています。')+'設定の「バックアップ」から保存してください。</div>';
+}
+function sheetH(sh){
+  if(!sh)return '';
+  const days=dayList(sh);if(!V.day||!days.includes(V.day))V.day=days[0];
+  const tabs=[['gantt','ガント'],['shift','シフト'],['list','一覧']].map(t=>'<button class="tab'+(V.tab===t[0]?' on':'')+'" data-act="tab" data-t="'+t[0]+'">'+t[1]+'</button>').join('');
+  const top='<div class="bar"><button class="btn s" data-act="sheetset">予定表の設定</button><button class="btn s p" data-act="exportOne">Excel出力</button></div><div class="tabs">'+tabs+'</div>';
+  return top+(V.tab==='gantt'?ganttH(sh,days):V.tab==='shift'?shiftH(sh,days):listH(sh,days));
+}
+function legend(){return '<div class="lg">'+KINDS.map(k=>'<span><i style="background:'+k.c+'"></i>'+k.n+'</span>').join('')+'<span><i style="background:var(--on);border:1px solid var(--line)"></i>出勤</span><span><i style="background:var(--off)"></i>公休</span></div>';}
+function ganttH(sh,days){
+  const px=V.px,W=(sh.he-sh.hs)*px,day=V.day,B=sh.hs*60;
+  const zs=sh.zones.filter(z=>z.day===day);
+  const zc=z=>ZCOL[z.col]||ZCOL['黄'];
+  const zpos=z=>{const s=Math.max(tm(z.start),B),t=Math.min(tm(z.end),sh.he*60);return t>s?{l:(s-B)/60*px,w:(t-s)/60*px}:null;};
+  let h='<div class="chips">'+days.map(d=>'<button class="chip'+(d===day?' on':'')+'" data-act="day" data-d="'+d+'">'+fShort(d)+'</button>').join('')+'</div>';
+  h+='<div class="bar"><button class="btn s" data-act="zadd">＋ 全体の時間帯</button><button class="btn s" data-act="zoom">横幅 '+px+'px/時</button></div>';
+  let hr='';for(let t=sh.hs;t<sh.he;t++)hr+='<span style="left:'+(t-sh.hs)*px+'px;width:'+px+'px">'+t+'時</span>';
+  h+='<div class="gwrap"><div class="grow ghd"><div class="gname">　</div><div class="gtl" style="width:'+W+'px">'+hr+'</div></div>';
+  let zl='',zv='';
+  zs.forEach(z=>{const p=zpos(z);if(!p)return;
+    zl+='<div class="zl" data-act="zedit" data-id="'+z.id+'" style="left:'+p.l+'px;min-width:'+p.w+'px;background:'+zc(z)+'">'+esc(z.title)+'</div>';
+    zv+='<div class="zv" style="left:'+(p.l+(p.w-14)/2)+'px">'+esc(z.title)+'</div>';});
+  h+='<div class="grow"><div class="gname gz">全体</div><div class="gtl gbody" data-act="zslot" style="width:'+W+'px;min-height:34px;background-size:'+px+'px 100%">'+zl+'</div></div>';
+  h+='<div class="grows"><div class="zov" style="left:100px;width:'+W+'px">'+zv+'</div>';
+  sh.members.forEach(m=>{
+    const es=sh.entries.filter(e=>e.m===m.id&&e.day===day),bars=es.filter(e=>!isShift(e)),L=lanes(bars);
+    const items=[];
+    bars.forEach(e=>{const s=Math.max(tm(e.start),B),t=Math.min(tm(e.end),sh.he*60);if(t<=s)return;const wpx=(t-s)/60*px;items.push({e,left:(s-B)/60*px,wpx,lane:L.map.get(e.id),short:wpx<needPx(e)});});
+    const co=items.filter(o=>o.short).sort((a,b)=>a.left-b.left),ends=[];
+    co.forEach(o=>{
+      o.txt=o.e.start+' '+o.e.kind+' '+(o.e.title||'');o.tw=Math.min(W,o.txt.length*11+16);
+      o.x=Math.max(0,Math.min(o.left,W-o.tw));
+      let i=ends.findIndex(x=>x<=o.x);if(i<0){i=ends.length;ends.push(0);}ends[i]=o.x+o.tw+4;o.line=i;
+    });
+    const base=L.n*32+6,H=L.n*32+18+(ends.length?ends.length*22+6:0);
+    let inner='';
+    zs.forEach(z=>{const p=zpos(z);if(p)inner+='<div class="zb" style="left:'+p.l+'px;width:'+p.w+'px;background:'+zc(z)+'"></div>';});
+    es.filter(isShift).forEach(e=>{
+      if(e.kind==='公休')inner+='<div class="band off" style="left:0;width:'+W+'px">公休</div>';
+      else{const s=Math.max(tm(e.start),B),t=Math.min(tm(e.end),sh.he*60);if(t>s)inner+='<div class="band work" style="left:'+(s-B)/60*px+'px;width:'+(t-s)/60*px+'px">出勤 '+e.start+'-'+e.end+'</div>';}
+    });
+    items.forEach(o=>{
+      inner+='<div class="bar2" data-act="edit" data-id="'+o.e.id+'" title="'+esc(o.e.start+'-'+o.e.end)+'" style="left:'+o.left+'px;width:'+Math.max(10,o.wpx-1)+'px;top:'+(o.lane*32+2)+'px;background:'+(KCOL[o.e.kind]||'#6b7280')+'">'+(o.short?'':esc(o.e.kind)+' '+esc(o.e.title))+'</div>';
+    });
+    co.forEach(o=>{
+      const col=KCOL[o.e.kind]||'#6b7280',top=base+o.line*22,y0=o.lane*32+30,lx=o.left+Math.max(0,o.wpx-1)/2;
+      inner+='<div class="cl" style="left:'+lx+'px;top:'+y0+'px;height:'+(top-y0)+'px;border-color:'+col+'"></div>';
+      inner+='<div class="co" data-act="edit" data-id="'+o.e.id+'" style="left:'+o.x+'px;top:'+top+'px;border-color:'+col+'">'+esc(o.txt)+'</div>';
+    });
+    h+='<div class="grow"><div class="gname">'+esc(m.name)+(m.work?'<div class="gs">'+esc(m.work)+'</div>':'')+(m.vendor?'<div class="gs">'+esc(m.vendor)+'</div>':'')+'</div><div class="gtl gbody" data-act="slot" data-m="'+m.id+'" style="width:'+W+'px;min-height:'+H+'px;background-size:'+px+'px 100%">'+inner+'</div></div>';
+  });
+  h+='</div></div>'+legend();
+  return h+'<p class="note">棒をタップで編集。空いている所をタップすると、その時間で新規登録します。短い予定は、棒の下に引き出し線で内容を出します。縦の帯の文字は「全体」の時間帯です。</p>';
+}
+function listH(sh,days){
+  const mn=Object.fromEntries(sh.members.map(m=>[m.id,m.name]));
+  let h='';
+  days.forEach(d=>{
+    h+='<div class="dh">'+fLong(d)+'</div>';
+    sh.zones.filter(z=>z.day===d).sort((a,b)=>a.start.localeCompare(b.start)).forEach(z=>{
+      h+='<div class="li" data-act="zedit" data-id="'+z.id+'"><div class="t">'+esc(z.start+'-'+z.end)+'</div><div><span class="kb" style="background:'+(ZCOL[z.col]||ZCOL['黄'])+';color:#1c1f23">全体</span><b>'+esc(z.title)+'</b></div></div>';
+    });
+    const es=sh.entries.filter(e=>e.day===d).sort((a,b)=>a.start.localeCompare(b.start));
+    if(!es.length&&!sh.zones.some(z=>z.day===d))h+='<div class="note">予定なし</div>';
+    es.forEach(e=>{
+      const col=isShift(e)?(e.kind==='公休'?'#8a929c':'#2f9e6b'):(KCOL[e.kind]||'#6b7280');
+      h+='<div class="li" data-act="edit" data-id="'+e.id+'"><div class="t">'+(e.kind==='公休'?'終日':esc(e.start+'-'+e.end))+'</div><div><span class="kb" style="background:'+col+'">'+esc(e.kind)+'</span><b>'+esc(mn[e.m]||'?')+'</b> '+esc(e.title)+(e.place?'<div class="cs">'+esc(e.place)+'</div>':'')+'</div></div>';
+    });
+  });
+  return h;
+}
+function shiftH(sh,days){
+  let h='<div class="sfw"><table class="sf"><tr><th class="n"></th>'+days.map(d=>'<th>'+fShort(d)+'</th>').join('')+'</tr>';
+  sh.members.forEach(m=>{
+    h+='<tr><td class="n">'+esc(m.name)+'</td>';
+    days.forEach(d=>{
+      const e=sh.entries.find(x=>x.m===m.id&&x.day===d&&isShift(x));
+      const c=!e?'':e.kind==='公休'?' o':' w',t=!e?'－':e.kind==='公休'?'公休':'出勤<br>'+e.start+'-'+e.end;
+      h+='<td class="'+c.trim()+'"><button data-act="shift" data-m="'+m.id+'" data-d="'+d+'">'+t+'</button></td>';
+    });
+    h+='</tr>';
+  });
+  return h+'</table></div><p class="note">マスをタップして、出勤（時間）・公休を登録します。ガント画面では出勤時間が緑の帯、公休がグレーの帯で出ます。</p>';
+}
+function settingsH(){
+  const th=[['white','白'],['gray','グレー'],['black','黒'],['auto','端末に合わせる']];
+  return '<div class="sec"><h4>背景の色</h4><div class="chips" style="flex-wrap:wrap">'+th.map(t=>'<button class="chip'+(S.theme===t[0]?' on':'')+'" data-act="theme" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div></div>'+
+  '<div class="sec"><h4>バックアップ</h4><div class="btns"><button class="btn p" data-act="backup">バックアップ(JSON)</button><button class="btn" data-act="restore">復元</button></div><p class="note">最後のバックアップ: '+(S.lastBackup?esc(S.lastBackup):'まだありません')+'</p></div>'+
+  '<div class="sec"><h4>このアプリ</h4><p class="note">行動予定 '+VER+' / '+VDATE+'<br>データはこの端末の中だけに保存されます。定期的にバックアップ(JSON)を保存してください。</p></div>';
+}
+
+/* ---------- パネル ---------- */
+function openP(h){$('#pn').innerHTML=h;$('#ov').classList.add('on');}
+function closeP(){$('#ov').classList.remove('on');}
+let pend=null;
+function confirmP(msg,ok,fn,danger){pend=fn;$('#pn2').innerHTML='<h3>確認</h3><p>'+msg+'</p><div class="btns"><button class="btn'+(danger?' d':' p')+'" data-act="cok">'+ok+'</button><button class="btn" data-act="cno">やめる</button></div>';$('#ov2').classList.add('on');}
+function closeC(){$('#ov2').classList.remove('on');pend=null;}
+function err(m){const e=$('#f-err');if(e)e.textContent=m;return false;}
+
+function entryP(id,pre){
+  const sh=cur(),e=id?sh.entries.find(x=>x.id===id):Object.assign({id:'',m:sh.members[0].id,day:V.day,kind:'作業',title:'',start:'09:00',end:'10:00',place:'',memo:''},pre||{});
+  const kinds=KINDS.map(k=>k.n).concat(['出勤','公休']);
+  openP('<div data-eid="'+esc(id||'')+'" id="ent"><h3>'+(id?'予定の編集':'予定の登録')+'</h3>'+
+  '<label>メンバー<select id="f-m">'+opts(sh.members.map(m=>[m.id,m.name]),e.m)+'</select></label>'+
+  '<label>日付<select id="f-d">'+opts(dayList(sh).map(d=>[d,fLong(d)]),e.day)+'</select></label>'+
+  '<label>種類<select id="f-k" data-act-change="kind">'+opts(kinds.map(k=>[k,k]),e.kind)+'</select></label>'+
+  '<div id="f-tt"><label>内容<input id="f-t" value="'+esc(e.title)+'" placeholder="例: A店へ移動、配線接続"></label></div>'+
+  '<div class="row2" id="f-tm"><label>開始<input type="time" step="900" id="f-s" value="'+(e.start==='24:00'?'':esc(e.start))+'"></label><label>終了<input type="time" step="900" id="f-e" value="'+(e.end==='24:00'?'':esc(e.end))+'"></label></div>'+
+  '<div id="f-pl"><label>場所<input id="f-p" value="'+esc(e.place)+'"></label><label>メモ<textarea id="f-n" rows="2">'+esc(e.memo)+'</textarea></label></div>'+
+  '<div class="err" id="f-err"></div><div class="btns"><button class="btn p" data-act="esave">保存</button><button class="btn" data-act="pclose">閉じる</button>'+(id?'<button class="btn d" data-act="edel">削除</button>':'')+'</div></div>');
+  kindUI();
+}
+function kindUI(){const k=$('#f-k').value;$('#f-tt').style.display=isShift({kind:k})?'none':'block';$('#f-pl').style.display=isShift({kind:k})?'none':'block';$('#f-tm').style.display=k==='公休'?'none':'flex';}
+function saveEntry(){
+  const sh=cur(),id=$('#ent').dataset.eid,kind=$('#f-k').value;
+  let s=$('#f-s').value,t=$('#f-e').value;
+  if(kind==='公休'){s='00:00';t='24:00';}
+  else{if(!s||!t)return err('開始と終了の時刻を入れてください');if(tm(t)<=tm(s))return err('終了は開始より後にしてください');}
+  const o={id:id||uid(),m:$('#f-m').value,day:$('#f-d').value,kind,title:isShift({kind})?'':$('#f-t').value.trim(),start:s,end:t,place:isShift({kind})?'':$('#f-p').value.trim(),memo:isShift({kind})?'':$('#f-n').value.trim()};
+  if(isShift(o))sh.entries=sh.entries.filter(x=>!(isShift(x)&&x.m===o.m&&x.day===o.day&&x.id!==o.id));
+  const i=sh.entries.findIndex(x=>x.id===o.id);
+  if(i>=0)sh.entries[i]=o;else sh.entries.push(o);
+  V.day=o.day;save();closeP();render();toast('保存しました');
+}
+function shiftP(m,d){
+  const sh=cur(),e=sh.entries.find(x=>x.m===m&&x.day===d&&isShift(x));
+  const nm=sh.members.find(x=>x.id===m).name;
+  openP('<div id="ent" data-m="'+m+'" data-d="'+d+'"><h3>シフト: '+esc(nm)+'　'+fShort(d)+'</h3>'+
+  '<label>区分<select id="f-k">'+opts([['出勤','出勤'],['公休','公休'],['なし','未設定']],e?e.kind:'出勤')+'</select></label>'+
+  '<div class="row2" id="f-tm"><label>出勤<input type="time" step="900" id="f-s" value="'+(e&&e.kind==='出勤'?e.start:'09:00')+'"></label><label>退勤<input type="time" step="900" id="f-e" value="'+(e&&e.kind==='出勤'?e.end:'18:00')+'"></label></div>'+
+  '<div class="err" id="f-err"></div><div class="btns"><button class="btn p" data-act="shsave">保存</button><button class="btn" data-act="pclose">閉じる</button></div></div>');
+  shUI();
+}
+function shUI(){$('#f-tm').style.display=$('#f-k').value==='出勤'?'flex':'none';}
+function saveShift(){
+  const sh=cur(),m=$('#ent').dataset.m,d=$('#ent').dataset.d,k=$('#f-k').value;
+  let s=$('#f-s').value,t=$('#f-e').value;
+  if(k==='出勤'){if(!s||!t)return err('時刻を入れてください');if(tm(t)<=tm(s))return err('退勤は出勤より後にしてください');}
+  sh.entries=sh.entries.filter(x=>!(x.m===m&&x.day===d&&isShift(x)));
+  if(k==='出勤')sh.entries.push({id:uid(),m,day:d,kind:'出勤',title:'',start:s,end:t,place:'',memo:''});
+  if(k==='公休')sh.entries.push({id:uid(),m,day:d,kind:'公休',title:'',start:'00:00',end:'24:00',place:'',memo:''});
+  save();closeP();render();
+}
+function mrow(m){return '<div class="mrow" data-mid="'+m.id+'"><div style="flex:1;min-width:0"><input class="mn" value="'+esc(m.name)+'" placeholder="名前（人・工程）"><input class="mw" value="'+esc(m.work||'')+'" placeholder="作業（例: 電気配線）"><input class="mv" value="'+esc(m.vendor||'')+'" placeholder="業者名"></div><button class="btn d" data-act="mdel" aria-label="削除">✕</button></div>';}
+function sheetP(sh){
+  const n=!sh;
+  const o=sh||{title:'',target:'',start:ds(new Date()),days:1,hs:8,he:19,members:[{id:uid(),name:'',work:'',vendor:''},{id:uid(),name:'',work:'',vendor:''}]};
+  const hrs=(a,b,sel)=>opts(Array.from({length:b-a+1},(_,i)=>[a+i,(a+i)+'時']),sel);
+  openP('<div id="ent" data-sid="'+(n?'':sh.id)+'"><h3>'+(n?'予定表の作成':'予定表の設定')+'</h3>'+
+  '<label>名前（例: 12月 店舗巡回 / ○○工事 工程）<input id="s-t" value="'+esc(o.title)+'"></label>'+
+  '<label>対象（店舗名・現場名など）<input id="s-g" value="'+esc(o.target)+'"></label>'+
+  '<div class="row2"><label>開始日<input type="date" id="s-d" value="'+o.start+'"></label><label>日数<select id="s-n">'+opts(Array.from({length:14},(_,i)=>[i+1,(i+1)+'日']),o.days)+'</select></label></div>'+
+  '<div class="row2"><label>表示 開始<select id="s-hs">'+hrs(0,23,o.hs)+'</select></label><label>表示 終了<select id="s-he">'+hrs(1,24,o.he)+'</select></label></div>'+
+  '<label>左の項目（名前・作業・業者名）</label><div id="mlist">'+o.members.map(mrow).join('')+'</div>'+
+  '<div class="btns"><button class="btn" data-act="madd">＋ 行を追加</button></div>'+
+  '<div class="err" id="f-err"></div><div class="btns"><button class="btn p" data-act="ssave">保存</button><button class="btn" data-act="pclose">閉じる</button>'+(n?'':'<button class="btn d" data-act="sdel">この予定表を削除</button>')+'</div></div>');
+}
+function saveSheet(force){
+  const sid=$('#ent').dataset.sid,title=$('#s-t').value.trim();
+  if(!title)return err('名前を入れてください');
+  const start=$('#s-d').value;if(!start)return err('開始日を入れてください');
+  const hs=+$('#s-hs').value,he=+$('#s-he').value;if(he<=hs)return err('表示の終了は開始より後にしてください');
+  const rows=[...document.querySelectorAll('#mlist .mrow')];
+  const mem=rows.filter(r=>!r.classList.contains('del')).map(r=>({id:r.dataset.mid,name:r.querySelector('.mn').value.trim(),work:r.querySelector('.mw').value.trim(),vendor:r.querySelector('.mv').value.trim()})).filter(m=>m.name);
+  if(!mem.length)return err('左の項目を1行以上入れてください');
+  const days=+$('#s-n').value;
+  const sh=sid?S.sheets.find(x=>x.id===sid):null;
+  const nsh={id:sid||uid(),title,target:$('#s-g').value.trim(),start,days,hs,he,members:mem,zones:sh?sh.zones:[],entries:sh?sh.entries:[]};
+  const ids=new Set(mem.map(m=>m.id)),dl=new Set(dayList(nsh));
+  const lost=nsh.entries.filter(e=>!ids.has(e.m)||!dl.has(e.day)).length+nsh.zones.filter(z=>!dl.has(z.day)).length;
+  const apply=()=>{nsh.entries=nsh.entries.filter(e=>ids.has(e.m)&&dl.has(e.day));nsh.zones=nsh.zones.filter(z=>dl.has(z.day));if(sh)S.sheets[S.sheets.indexOf(sh)]=nsh;else{S.sheets.push(nsh);V.sheetId=nsh.id;V.screen='sheet';V.day=null;}save();closeC();closeP();render();toast('保存しました');};
+  if(lost&&!force)return confirmP('行の削除や日数の変更で、予定 '+lost+'件 が消えます。よろしいですか？','消して保存',apply,true);
+  apply();
+}
+function zoneP(id,pre){
+  const sh=cur(),z=id?sh.zones.find(x=>x.id===id):Object.assign({id:'',day:V.day,title:'',start:'10:00',end:'11:00',col:'黄'},pre||{});
+  openP('<div id="ent" data-zid="'+esc(id||'')+'"><h3>'+(id?'全体の時間帯の編集':'全体の時間帯の登録')+'</h3><p class="note">全員の行に縦の帯で出ます（例: 開店、全業者の検査、店舗作業）。</p>'+
+  '<label>日付<select id="z-d">'+opts(dayList(sh).map(d=>[d,fLong(d)]),z.day)+'</select></label>'+
+  '<label>内容<input id="z-t" value="'+esc(z.title)+'" placeholder="例: 開店、検査、店舗作業"></label>'+
+  '<div class="chips">'+['開店','閉店','検査','店舗作業','営業中','搬入'].map(v=>'<button class="chip" data-act="zq" data-v="'+v+'">'+v+'</button>').join('')+'</div>'+
+  '<div class="row2"><label>開始<input type="time" step="900" id="z-s" value="'+esc(z.start)+'"></label><label>終了<input type="time" step="900" id="z-e" value="'+esc(z.end)+'"></label></div>'+
+  '<label>色<select id="z-c">'+opts(Object.keys(ZCOL).map(k=>[k,k]),z.col)+'</select></label>'+
+  (id?'':'<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="z-all" style="width:auto;min-height:0;margin:0">全ての日に同じ時間帯を登録</label>')+
+  '<div class="err" id="f-err"></div><div class="btns"><button class="btn p" data-act="zsave">保存</button><button class="btn" data-act="pclose">閉じる</button>'+(id?'<button class="btn d" data-act="zdel">削除</button>':'')+'</div></div>');
+}
+function saveZone(){
+  const sh=cur(),id=$('#ent').dataset.zid,title=$('#z-t').value.trim(),s=$('#z-s').value,t=$('#z-e').value;
+  if(!title)return err('内容を入れてください');
+  if(!s||!t)return err('開始と終了の時刻を入れてください');
+  if(tm(t)<=tm(s))return err('終了は開始より後にしてください');
+  const o={id:id||uid(),day:$('#z-d').value,title,start:s,end:t,col:$('#z-c').value};
+  if(id)sh.zones[sh.zones.findIndex(x=>x.id===id)]=o;
+  else if($('#z-all')&&$('#z-all').checked)dayList(sh).forEach(d=>sh.zones.push(Object.assign({},o,{id:uid(),day:d})));
+  else sh.zones.push(o);
+  V.day=o.day;save();closeP();render();toast('保存しました');
+}
+
+/* ---------- 書き出し ---------- */
+async function saveFile(name,data){
+  try{
+    const blob=data instanceof Blob?data:new Blob([data],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+    toast('ファイルを保存しました');return true;
+  }catch(e){toast('保存できませんでした');return false;}
+}
+const today8=()=>ds(new Date()).replace(/-/g,'');
+const safe=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'予定表';
+async function doExcel(list,label){
+  if(!list.length){toast('予定表がありません');return;}
+  await saveFile('行動予定_'+safe(label)+'_'+today8()+'.xlsx',buildXlsx(list));
+}
+async function doBackup(){
+  const ok=await saveFile('行動予定バックアップ_'+today8()+'.json',JSON.stringify({app:'行動予定(app)',ver:VER,saved:new Date().toISOString(),data:S}));
+  if(ok){S.lastBackup=fLong(ds(new Date()));S.lastBackupAt=new Date().toISOString();save();render();}
+}
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,sh=cur();
+  switch(a){
+    case 'back':V.screen='home';render();break;
+    case 'gear':if(V.screen==='sheet')sheetP(sh);else{V.screen='settings';render();}break;
+    case 'open':V.sheetId=el.dataset.id;V.screen='sheet';V.tab='gantt';V.day=null;render();break;
+    case 'tab':V.tab=el.dataset.t;render();break;
+    case 'day':V.day=el.dataset.d;render();break;
+    case 'zoom':V.px=V.px===56?88:V.px===88?36:56;render();break;
+    case 'edit':entryP(el.dataset.id);break;
+    case 'slot':{const r=el.getBoundingClientRect(),min=Math.round(((ev.clientX-r.left)/V.px*60)/30)*30+sh.hs*60;const s=Math.min(min,sh.he*60-30);entryP(null,{m:el.dataset.m,start:mt(Math.max(s,sh.hs*60)),end:mt(Math.min(Math.max(s,sh.hs*60)+60,sh.he*60))});break;}
+    case 'fab':if(V.screen==='home')sheetP(null);else entryP(null);break;
+    case 'zadd':zoneP(null);break;
+    case 'zedit':zoneP(el.dataset.id);break;
+    case 'zslot':{const r=el.getBoundingClientRect(),min=Math.round(((ev.clientX-r.left)/V.px*60)/30)*30+sh.hs*60,s=Math.max(sh.hs*60,Math.min(min,sh.he*60-30));zoneP(null,{start:mt(s),end:mt(Math.min(s+60,sh.he*60))});break;}
+    case 'zq':$('#z-t').value=el.dataset.v;break;
+    case 'zsave':saveZone();break;
+    case 'zdel':{const id=$('#ent').dataset.zid;confirmP('この時間帯を削除します。元に戻せません。','削除する',()=>{sh.zones=sh.zones.filter(x=>x.id!==id);save();closeC();closeP();render();},true);break;}
+    case 'sheetset':sheetP(sh);break;
+    case 'exportAll':doExcel(S.sheets,'全部');break;
+    case 'exportOne':doExcel([sh],sh.title);break;
+    case 'shift':shiftP(el.dataset.m,el.dataset.d);break;
+    case 'theme':S.theme=el.dataset.t;save();render();break;
+    case 'backup':doBackup();break;
+    case 'restore':$('#rfile').click();break;
+    case 'pclose':closeP();break;
+    case 'esave':saveEntry();break;
+    case 'edel':{const id=$('#ent').dataset.eid;confirmP('この予定を削除します。元に戻せません。','削除する',()=>{sh.entries=sh.entries.filter(x=>x.id!==id);save();closeC();closeP();render();},true);break;}
+    case 'shsave':saveShift();break;
+    case 'madd':{const d=document.createElement('div');d.innerHTML=mrow({id:uid(),name:'',work:'',vendor:''});$('#mlist').appendChild(d.firstChild);break;}
+    case 'mdel':el.parentElement.classList.toggle('del');el.textContent=el.parentElement.classList.contains('del')?'↺':'✕';break;
+    case 'ssave':saveSheet();break;
+    case 'sdel':{const id=sh.id;confirmP('予定表「'+esc(sh.title)+'」と中の予定をすべて削除します。元に戻せません。','削除する',()=>{S.sheets=S.sheets.filter(x=>x.id!==id);save();closeC();closeP();V.screen='home';render();},true);break;}
+    case 'cok':{const f=pend;if(f)f();break;}
+    case 'cno':closeC();break;
+  }
+});
+document.addEventListener('change',ev=>{
+  if(ev.target.id==='f-k'){if($('#f-pl'))kindUI();else shUI();}
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeP();});
+$('#rfile').addEventListener('change',async ev=>{
+  const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  try{
+    const o=JSON.parse(await f.text());
+    if(!o||o.app!=='行動予定(app)'||!o.data||!Array.isArray(o.data.sheets))throw 0;
+    const n=o.data.sheets.length,c=o.data.sheets.reduce((a,s)=>a+s.entries.length,0);
+    confirmP('バックアップ（'+esc(o.ver)+'）を読み込みます。予定表 '+n+'件・予定 '+c+'件 で、今のデータを置き換えます。','置き換える',()=>{S=norm(o.data);save();closeC();V.screen='home';render();toast('復元しました');},true);
+  }catch(e){toast('このファイルは読み込めません');}
+});
+(async()=>{
+  S=await load();
+  render();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+})();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+</script>
+</body>
+</html>
