@@ -55,6 +55,9 @@ button{font:inherit}
 .zv{position:absolute;top:4px;width:14px;writing-mode:vertical-rl;text-orientation:upright;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--fg);opacity:.75;white-space:nowrap}
 .co{position:absolute;height:18px;line-height:16px;font-size:12px;padding:0 4px;background:var(--card);color:var(--fg);border:1.5px solid;border-radius:4px;white-space:nowrap;cursor:pointer;z-index:3}
 .cl{position:absolute;width:0;border-left:1.5px solid;pointer-events:none;z-index:2}
+.ghd .gtl .dl{position:absolute;top:0;height:22px;line-height:22px;font-size:12px;font-weight:700;color:var(--pri);padding-left:5px;border-left:2px solid var(--pri);background:var(--soft);white-space:nowrap;overflow:hidden;box-sizing:border-box}
+.dl>span{display:inline-block;will-change:transform}
+.dsep{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--pri);opacity:.45}
 .nt{padding:6px 2px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.nt:last-child{border:0}
 .ghd .gtl span{position:absolute;top:0;font-size:11px;color:var(--sub);border-left:1px solid var(--line);padding-left:3px;height:24px;line-height:24px}
 .gbody{background-image:linear-gradient(to right,var(--line) 1px,transparent 1px)}
@@ -109,7 +112,7 @@ table.sf{border-collapse:collapse;min-width:100%}
 <input type="file" id="rfile" accept=".json,application/json" style="display:none">
 <script>
 /*CORE-START*/
-const VER='v1.1',VDATE='2026-12-17';
+const VER='v1.2',VDATE='2026-12-17';
 const KINDS=[{n:'移動',c:'#d98a1f'},{n:'作業',c:'#1f6f8b'},{n:'会議',c:'#7a5ea8'},{n:'休憩',c:'#7d8f69'},{n:'その他',c:'#6b7280'}];
 const KCOL=Object.fromEntries(KINDS.map(k=>[k.n,k.c]));
 const ZCOL={'黄':'#f6c945','赤':'#e8686a','青':'#5aa9e6','緑':'#6cc08b','灰':'#9aa3ad'};
@@ -136,13 +139,26 @@ function fShort(s){const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[
 const tm=t=>{const a=t.split(':').map(Number);return a[0]*60+a[1];};
 const mt=n=>p2(Math.floor(n/60))+':'+p2(n%60);
 function lanes(list){
+  const S=e=>e.s!=null?e.s:tm(e.start),T=e=>e.t!=null?e.t:tm(e.end);
   const ends=[],map=new Map();
-  [...list].sort((a,b)=>tm(a.start)-tm(b.start)).forEach(e=>{
-    let i=ends.findIndex(x=>x<=tm(e.start));
+  [...list].sort((a,b)=>S(a)-S(b)).forEach(e=>{
+    let i=ends.findIndex(x=>x<=S(e));
     if(i<0){i=ends.length;ends.push(0);}
-    ends[i]=tm(e.end);map.set(e.id,i);
+    ends[i]=T(e);map.set(e.id,i);
   });
   return {n:Math.max(1,ends.length),map};
+}
+/* 予定表の開始日の0:00を基準にした通し分（日をまたいでつながる横軸） */
+function absR(sh,e){return {s:dd(sh.start,e.day)*1440+tm(e.start),t:dd(sh.start,eEnd(e))*1440+tm(e.end)};}
+function cwin(sh){
+  let w0=sh.hs*60,w1=(sh.days-1)*1440+sh.he*60;
+  sh.entries.concat(sh.zones).forEach(e=>{
+    if(e.kind==='公休')return;
+    const r=absR(sh,e);
+    if(r.s<w0)w0=Math.floor(r.s/60)*60;
+    if(r.t>w1)w1=Math.ceil(r.t/60)*60;
+  });
+  return {w0,w1};
 }
 function range(sh){const d=dayList(sh);return sh.days>1?fLong(d[0])+' 〜 '+fLong(d[d.length-1]):fLong(d[0]);}
 
@@ -190,7 +206,7 @@ class Sh{
     }
     const cols=this.cols.length?'<cols>'+this.cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols>':'';
     const mg=this.mg.length?'<mergeCells count="'+this.mg.length+'">'+this.mg.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells>':'';
-    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+colL(this.maxC)+(this.maxR+1)+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+cols+'<sheetData>'+rows+'</sheetData>'+mg+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+colL(this.maxC)+(this.maxR+1)+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/>'+cols+'<sheetData>'+rows+'</sheetData>'+mg+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="'+(this.fitW||1)+'" fitToHeight="0"/></worksheet>';
   }
 }
 function stylesXml(){
@@ -209,7 +225,7 @@ function stylesXml(){
 const KXF={'移動':7,'作業':8,'会議':9,'休憩':10,'その他':11};
 function buildXlsx(list){
   const used=new Set();
-  const nm=b=>{b=String(b).replace(/[\[\]:*?\/\\]/g,'').slice(0,28)||'sheet';let n=b,i=2;while(used.has(n.toLowerCase())){n=b.slice(0,25)+'_'+(i++);}used.add(n.toLowerCase());return n;};
+  const nm=b=>{b=String(b).replace(/[\[\]:*?\/\\']/g,'').slice(0,28)||'sheet';let n=b,i=2;while(used.has(n.toLowerCase())){n=b.slice(0,25)+'_'+(i++);}used.add(n.toLowerCase());return n;};
   const sheets=[];
   const ov=new Sh(nm('全体一覧'));sheets.push(ov);
   ov.cols=[30,16,34,10,8,40];
@@ -222,54 +238,58 @@ function buildXlsx(list){
   });
   list.forEach((sh,i)=>{
     const g=new Sh(nm((i+1)+'_'+sh.title));sheets.push(g);
-    const OFF=3,slots=(sh.he-sh.hs)*2,base=sh.hs*60,last=OFF+slots-1;
+    const OFF=3,cw=cwin(sh),w0=cw.w0,w1=cw.w1,slots=(w1-w0)/30,last=OFF+slots-1;
     g.cols=[12,14,14];for(let k=0;k<slots;k++)g.cols.push(3.3);
+    g.printCols=3;g.fitW=Math.max(1,Math.min(8,Math.ceil(slots*3.3/100)));
     g.set(0,0,sh.title,1);
     g.set(1,0,'対象: '+(sh.target||'－')+'　／　期間: '+range(sh),0);
     let r=3;
-    const sl=(s,t)=>[Math.max(0,Math.floor((s-base)/30)),Math.min(slots-1,Math.ceil((t-base)/30)-1)];
-    dayList(sh).forEach(day=>{
-      for(let c=0;c<=last;c++)g.set(r,c,c===0?fLong(day):'',13);r++;
-      g.set(r,0,'メンバー',2);g.set(r,1,'作業',2);g.set(r,2,'業者名',2);
-      for(let h=sh.hs;h<sh.he;h++){const c=OFF+(h-sh.hs)*2;g.set(r,c,h+'時',2);g.set(r,c+1,'',2);g.merge(r,c,r,c+1);}
-      r++;
-      const zs=sh.zones.filter(z=>eseg(z,day));
-      if(zs.length){
-        g.set(r,0,'全体',3);g.set(r,1,'',3);g.set(r,2,'',3);
-        for(let c=0;c<slots;c++)g.set(r,OFF+c,'',4);
-        zs.forEach(z=>{const a=sl(eseg(z,day).s,eseg(z,day).t);for(let c=a[0];c<=a[1];c++)g.set(r,OFF+c,'',15);if(a[1]>=a[0])g.set(r,OFF+a[0],z.title,15);});
-        g.rh[r]=20;r++;
+    const sl=(s,t)=>[Math.max(0,Math.floor((s-w0)/30)),Math.min(slots-1,Math.ceil((t-w0)/30)-1)];
+    for(let c=0;c<=last;c++)g.set(r,c,'',13);
+    g.set(r,0,'日付',13);
+    for(let k=Math.floor(w0/1440);k<=Math.floor((w1-1)/1440);k++){
+      const s=Math.max(w0,k*1440),t=Math.min(w1,(k+1)*1440),c0=OFF+(s-w0)/30,c1=OFF+(t-w0)/30-1;
+      g.set(r,c0,fLong(addDays(sh.start,k)),13);if(c1>c0)g.merge(r,c0,r,c1);
+    }
+    r++;
+    g.set(r,0,'メンバー',2);g.set(r,1,'作業',2);g.set(r,2,'業者名',2);
+    for(let m=w0;m<w1;m+=60){const c=OFF+(m-w0)/30;g.set(r,c,((m/60)%24)+'時',2);g.set(r,c+1,'',2);g.merge(r,c,r,c+1);}
+    r++;
+    const zs=sh.zones.map(z=>({z,r:absR(sh,z)})).filter(o=>o.r.t>w0&&o.r.s<w1);
+    if(zs.length){
+      g.set(r,0,'全体',3);g.set(r,1,'',3);g.set(r,2,'',3);
+      for(let c=0;c<slots;c++)g.set(r,OFF+c,'',4);
+      zs.forEach(o=>{const a=sl(o.r.s,o.r.t);for(let c=a[0];c<=a[1];c++)g.set(r,OFF+c,'',15);if(a[1]>=a[0])g.set(r,OFF+a[0],o.z.title,15);});
+      g.rh[r]=20;r++;
+    }
+    let nn=0;const notes=[];const r0=r;
+    sh.members.forEach(m=>{
+      const es=sh.entries.filter(e=>e.m===m.id).map(e=>({e,r:absR(sh,e)})).filter(o=>o.r.t>w0&&o.r.s<w1);
+      const bars=es.filter(o=>!isShift(o.e)),L=lanes(bars.map(o=>({id:o.e.id,s:o.r.s,t:o.r.t})));
+      for(let l=0;l<L.n;l++){
+        g.set(r+l,0,l===0?m.name:'',3);g.set(r+l,1,l===0?(m.work||''):'',3);g.set(r+l,2,l===0?(m.vendor||''):'',3);g.rh[r+l]=20;
+        for(let c=0;c<slots;c++)g.set(r+l,OFF+c,'',4);
+        zs.forEach(o=>{const a=sl(o.r.s,o.r.t);for(let c=a[0];c<=a[1];c++)g.set(r+l,OFF+c,'',16);});
       }
-      let nn=0;const notes=[];const r0=r;
-      sh.members.forEach(m=>{
-        const es=sh.entries.filter(e=>e.m===m.id&&eseg(e,day));
-        const bars=es.filter(e=>!isShift(e)),L=lanes(segList(bars,day));
-        for(let l=0;l<L.n;l++){
-          g.set(r+l,0,l===0?m.name:'',3);g.set(r+l,1,l===0?(m.work||''):'',3);g.set(r+l,2,l===0?(m.vendor||''):'',3);g.rh[r+l]=20;
-          for(let c=0;c<slots;c++)g.set(r+l,OFF+c,'',4);
-          zs.forEach(z=>{const a=sl(eseg(z,day).s,eseg(z,day).t);for(let c=a[0];c<=a[1];c++)g.set(r+l,OFF+c,'',16);});
-        }
-        es.filter(isShift).forEach(e=>{
-          const off=e.kind==='公休',a=off?[0,slots-1]:sl(eseg(e,day).s,eseg(e,day).t);
-          for(let l=0;l<L.n;l++)for(let c=a[0];c<=a[1];c++)g.set(r+l,OFF+c,'',off?6:5);
-          if(a[1]>=a[0])g.set(r,OFF+a[0],off?'公休':'出勤 '+tspan(e),off?6:5);
-        });
-        bars.forEach(e=>{
-          const a=sl(eseg(e,day).s,eseg(e,day).t),row=r+L.map.get(e.id),n=a[1]-a[0]+1;
-          for(let c=a[0];c<=a[1];c++)g.set(row,OFF+c,'',KXF[e.kind]||11);
-          if(n>0){
-            const lb=(day>e.day?'◀':'')+(e.title||e.kind)+(eEnd(e)>day?'▶':'');
-            if(lb.length>Math.floor(n*3.3/1.6)){nn++;g.set(row,OFF+a[0],cn(nn),KXF[e.kind]||11);notes.push(cn(nn)+' '+m.name+' '+tspan(e)+' ['+e.kind+'] '+(e.title||''));}
-            else g.set(row,OFF+a[0],lb,KXF[e.kind]||11);
-          }
-        });
-        r+=L.n;
+      es.filter(o=>isShift(o.e)).forEach(o=>{
+        const off=o.e.kind==='公休',a=sl(o.r.s,o.r.t);
+        for(let l=0;l<L.n;l++)for(let c=a[0];c<=a[1];c++)g.set(r+l,OFF+c,'',off?6:5);
+        if(a[1]>=a[0])g.set(r,OFF+a[0],off?'公休':'出勤 '+tspan(o.e),off?6:5);
       });
-      zs.forEach(z=>{const a=sl(eseg(z,day).s,eseg(z,day).t);if(a[1]<a[0])return;const col=OFF+a[0],cs=[...z.title];let k=0;
-        for(let rr=r0;rr<r&&k<cs.length;rr++){const x=g.c[rr+','+col];if(x&&x.s===16&&x.v==='')g.set(rr,col,cs[k++],16);}});
-      notes.forEach(t=>{g.set(r,0,t,0);r++;});
-      r++;
+      bars.forEach(o=>{
+        const e=o.e,a=sl(o.r.s,o.r.t),row=r+L.map.get(e.id),n=a[1]-a[0]+1;
+        for(let c=a[0];c<=a[1];c++)g.set(row,OFF+c,'',KXF[e.kind]||11);
+        if(n>0){
+          const lb=e.title||e.kind;
+          if(lb.length>Math.floor(n*3.3/1.6)){nn++;g.set(row,OFF+a[0],cn(nn),KXF[e.kind]||11);notes.push(cn(nn)+' '+m.name+' '+tspan(e)+' ['+e.kind+'] '+(e.title||''));}
+          else g.set(row,OFF+a[0],lb,KXF[e.kind]||11);
+        }
+      });
+      r+=L.n;
     });
+    zs.forEach(o=>{const a=sl(o.r.s,o.r.t);if(a[1]<a[0])return;const col=OFF+a[0],cs=[...o.z.title];let k=0;
+      for(let rr=r0;rr<r&&k<cs.length;rr++){const x=g.c[rr+','+col];if(x&&x.s===16&&x.v==='')g.set(rr,col,cs[k++],16);}});
+    notes.forEach(t=>{g.set(r,0,t,0);r++;});
     const t=new Sh(nm((i+1)+'_'+sh.title.slice(0,18)+'_一覧'));sheets.push(t);
     t.cols=[14,12,14,14,8,28,8,8,18,28];
     t.set(0,0,sh.title+'（予定一覧）',1);
@@ -284,7 +304,7 @@ function buildXlsx(list){
   const files=[
     {name:'[Content_Types].xml',data:enc(H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>')},
     {name:'_rels/.rels',data:enc(H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
-    {name:'xl/workbook.xml',data:enc(H+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>')},
+    {name:'xl/workbook.xml',data:enc(H+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets>'+(()=>{const d=sheets.map((s,i)=>s.printCols?'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+xesc(s.name)+'\'!$A:$'+colL(s.printCols-1)+'</definedName>':'').join('');return d?'<definedNames>'+d+'</definedNames>':'';})()+'</workbook>')},
     {name:'xl/_rels/workbook.xml.rels',data:enc(H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')},
     {name:'xl/styles.xml',data:enc(stylesXml())}
   ];
@@ -317,7 +337,8 @@ function save(){
   if(idb){saving=saving.then(()=>new Promise((res,rej)=>{const tx=idb.transaction('kv','readwrite');tx.objectStore('kv').put(S,'state');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);})).catch(bad);}
   else{try{localStorage.setItem(DBN,JSON.stringify(S));}catch(e){bad();}}
 }
-const V={screen:'home',sheetId:null,tab:'gantt',day:null,px:56};
+const V={screen:'home',sheetId:null,tab:'gantt',day:null,px:56,gmode:'cont',rkey:''};
+let GW={w0:0,w1:1440};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cur=()=>S.sheets.find(x=>x.id===V.sheetId);
@@ -332,8 +353,18 @@ function render(){
   $('#back').style.visibility=V.screen==='home'?'hidden':'visible';
   $('#ttl').textContent=V.screen==='home'?'行動予定':V.screen==='settings'?'設定':(sh?sh.title:'');
   $('#fab').style.display=(V.screen==='settings'||(V.screen==='sheet'&&V.tab==='shift'))?'none':'flex';
+  const ow=document.querySelector('.gwrap'),key=V.screen+'|'+V.sheetId+'|'+V.gmode+'|'+V.px+'|'+V.tab+'|'+(V.gmode==='day'?V.day:'');
+  const sx=ow&&V.rkey===key?ow.scrollLeft:0;
   $('#app').innerHTML=V.screen==='home'?homeH():V.screen==='settings'?settingsH():sheetH(sh);
+  const nw=document.querySelector('.gwrap');if(nw&&V.rkey===key)nw.scrollLeft=sx;
+  pinDates();
+  V.rkey=key;
 }
+function pinDates(){
+  const w=document.querySelector('.gwrap');if(!w)return;
+  w.querySelectorAll('.dl').forEach(d=>{const sp=d.firstChild;if(!sp)return;const x=Math.max(0,Math.min(w.scrollLeft-d.offsetLeft,d.offsetWidth-sp.offsetWidth-10));sp.style.transform='translateX('+x+'px)';});
+}
+document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('gwrap'))pinDates();},true);
 function homeH(){
   const l=S.sheets.map(sh=>'<div class="card" data-act="open" data-id="'+sh.id+'"><div class="ct">'+esc(sh.title)+'</div><div class="cs">'+esc(sh.target||'')+(sh.target?' ・ ':'')+esc(range(sh))+'</div><div class="cs">メンバー '+sh.members.length+'名 ／ 予定 '+sh.entries.filter(e=>!isShift(e)).length+'件</div></div>').join('');
   return backupWarn()+'<div class="bar"><button class="btn p" data-act="exportAll">Excel出力（全部）</button></div>'+(l||'<p class="empty">予定表がありません。右下の＋で作成します。</p>');
@@ -353,41 +384,61 @@ function sheetH(sh){
   return top+(V.tab==='gantt'?ganttH(sh,days):V.tab==='shift'?shiftH(sh,days):listH(sh,days));
 }
 function legend(){return '<div class="lg">'+KINDS.map(k=>'<span><i style="background:'+k.c+'"></i>'+k.n+'</span>').join('')+'<span><i style="background:var(--on);border:1px solid var(--line)"></i>出勤</span><span><i style="background:var(--off)"></i>公休</span></div>';}
+function gwin(sh){
+  if(V.gmode==='day'){const i=dd(sh.start,V.day);return {w0:i*1440+sh.hs*60,w1:i*1440+sh.he*60};}
+  return cwin(sh);
+}
+function presetAt(sh,m){
+  m=Math.max(GW.w0,Math.min(m,GW.w1-30));
+  const i=Math.max(0,Math.min(Math.floor(m/1440),sh.days-1));
+  let s=m-i*1440;if(s>=1440)s=1380;
+  const eA=i*1440+s+60,j=Math.floor(eA/1440);
+  const o={day:addDays(sh.start,i),start:mt(s),end:mt(eA-j*1440)};
+  if(j>i)o.endDay=addDays(sh.start,j);
+  return o;
+}
 function ganttH(sh,days){
-  const px=V.px,W=(sh.he-sh.hs)*px,day=V.day,B=sh.hs*60,E=sh.he*60;
-  const zs=sh.zones.filter(z=>eseg(z,day));
-  const zc=z=>ZCOL[z.col]||ZCOL['黄'];
-  const zpos=z=>{const g=eseg(z,day),s=Math.max(g.s,B),t=Math.min(g.t,E);return t>s?{l:(s-B)/60*px,w:(t-s)/60*px}:null;};
-  const zt=z=>(day>z.day?'◀':'')+z.title+(eEnd(z)>day?'▶':'');
-  let h='<div class="chips">'+days.map(d=>'<button class="chip'+(d===day?' on':'')+'" data-act="day" data-d="'+d+'">'+fShort(d)+'</button>').join('')+'</div>';
-  h+='<div class="bar"><button class="btn s" data-act="zadd">＋ 全体の時間帯</button><button class="btn s" data-act="zoom">横幅 '+px+'px/時</button></div>';
-  let hr='';for(let t=sh.hs;t<sh.he;t++)hr+='<span style="left:'+(t-sh.hs)*px+'px;width:'+px+'px">'+t+'時</span>';
-  h+='<div class="gwrap"><div class="grow ghd"><div class="gname">　</div><div class="gtl" style="width:'+W+'px">'+hr+'</div></div>';
+  const px=V.px,w=gwin(sh),w0=w.w0,w1=w.w1,W=(w1-w0)/60*px,cont=V.gmode!=='day',day=V.day;
+  GW=w;
+  const X=m=>(m-w0)/60*px,vis=r=>r.t>w0&&r.s<w1;
+  let h='<div class="chips">'+days.map(d=>'<button class="chip'+(!cont&&d===day?' on':'')+'" data-act="'+(cont?'jump':'day')+'" data-d="'+d+'">'+fShort(d)+'</button>').join('')+'</div>';
+  h+='<div class="bar"><button class="btn s" data-act="gmode">'+(cont?'1日ずつ表示':'つなげて表示')+'</button><button class="btn s" data-act="zadd">＋ 全体の時間帯</button><button class="btn s" data-act="zoom">横幅 '+px+'px/時</button></div>';
+  let dr='',hr='';
+  for(let k=Math.floor(w0/1440);k<=Math.floor((w1-1)/1440);k++){const s=Math.max(w0,k*1440),t=Math.min(w1,(k+1)*1440);dr+='<div class="dl" style="left:'+X(s)+'px;width:'+(X(t)-X(s))+'px"><span>'+fShort(addDays(sh.start,k))+'</span></div>';}
+  for(let m=w0;m<w1;m+=60)hr+='<span style="left:'+X(m)+'px;width:'+px+'px">'+((m/60)%24)+'時</span>';
+  h+='<div class="gwrap"><div class="grow ghd"><div class="gname">　</div><div class="gtl" style="width:'+W+'px;height:22px">'+dr+'</div></div>';
+  h+='<div class="grow ghd"><div class="gname">　</div><div class="gtl" style="width:'+W+'px">'+hr+'</div></div>';
+  const zs=sh.zones.map(z=>({z,r:absR(sh,z)})).filter(o=>vis(o.r));
+  const zc=o=>ZCOL[o.z.col]||ZCOL['黄'];
+  const zpos=o=>{const s=Math.max(o.r.s,w0),t=Math.min(o.r.t,w1);return {l:X(s),w:X(t)-X(s)};};
   let zl='',zv='';
-  zs.forEach(z=>{const p=zpos(z);if(!p)return;
-    zl+='<div class="zl" data-act="zedit" data-id="'+z.id+'" style="left:'+p.l+'px;min-width:'+p.w+'px;background:'+zc(z)+'">'+esc(zt(z))+'</div>';
-    zv+='<div class="zv" style="left:'+(p.l+(p.w-14)/2)+'px">'+esc(z.title)+'</div>';});
+  zs.forEach(o=>{const p=zpos(o);
+    zl+='<div class="zl" data-act="zedit" data-id="'+o.z.id+'" style="left:'+p.l+'px;min-width:'+p.w+'px;background:'+zc(o)+'">'+esc((o.r.s<w0?'◀':'')+o.z.title+(o.r.t>w1?'▶':''))+'</div>';
+    zv+='<div class="zv" style="left:'+(p.l+(p.w-14)/2)+'px">'+esc(o.z.title)+'</div>';});
+  let sep='';for(let m=Math.ceil((w0+1)/1440)*1440;m<w1;m+=1440)sep+='<div class="dsep" style="left:'+X(m)+'px"></div>';
   h+='<div class="grow"><div class="gname gz">全体</div><div class="gtl gbody" data-act="zslot" style="width:'+W+'px;min-height:34px;background-size:'+px+'px 100%">'+zl+'</div></div>';
-  h+='<div class="grows"><div class="zov" style="left:100px;width:'+W+'px">'+zv+'</div>';
+  h+='<div class="grows"><div class="zov" style="left:100px;width:'+W+'px">'+sep+zv+'</div>';
   sh.members.forEach(m=>{
-    const es=sh.entries.filter(e=>e.m===m.id&&eseg(e,day)),bars=es.filter(e=>!isShift(e)),L=lanes(segList(bars,day));
-    const items=[];
-    bars.forEach(e=>{const g=eseg(e,day),s=Math.max(g.s,B),t=Math.min(g.t,E);if(t<=s)return;const wpx=(t-s)/60*px;items.push({e,left:(s-B)/60*px,wpx,lane:L.map.get(e.id),short:wpx<needPx(e)+24});});
+    const es=sh.entries.filter(e=>e.m===m.id).map(e=>({e,r:absR(sh,e)})).filter(o=>vis(o.r));
+    const bars=es.filter(o=>!isShift(o.e));
+    const L=lanes(bars.map(o=>({id:o.e.id,s:Math.max(o.r.s,w0),t:Math.min(o.r.t,w1)})));
+    const items=bars.map(o=>{const s=Math.max(o.r.s,w0),t=Math.min(o.r.t,w1),wpx=(t-s)/60*px;return {e:o.e,r:o.r,left:X(s),wpx,lane:L.map.get(o.e.id),short:wpx<needPx(o.e)+24};});
     const co=items.filter(o=>o.short).sort((a,b)=>a.left-b.left),ends=[];
     co.forEach(o=>{
-      o.txt=(day>o.e.day?'◀':'')+tspan(o.e)+' '+o.e.kind+' '+(o.e.title||'');o.tw=Math.min(W,o.txt.length*11+16);
+      o.txt=(o.r.s<w0?'◀':'')+tspan(o.e)+' '+o.e.kind+' '+(o.e.title||'');o.tw=Math.min(W,o.txt.length*11+16);
       o.x=Math.max(0,Math.min(o.left,W-o.tw));
       let i=ends.findIndex(x=>x<=o.x);if(i<0){i=ends.length;ends.push(0);}ends[i]=o.x+o.tw+4;o.line=i;
     });
     const base=L.n*32+6,H=L.n*32+18+(ends.length?ends.length*22+6:0);
     let inner='';
-    zs.forEach(z=>{const p=zpos(z);if(p)inner+='<div class="zb" style="left:'+p.l+'px;width:'+p.w+'px;background:'+zc(z)+'"></div>';});
-    es.filter(isShift).forEach(e=>{
-      if(e.kind==='公休')inner+='<div class="band off" style="left:0;width:'+W+'px">公休</div>';
-      else{const g=eseg(e,day),s=Math.max(g.s,B),t=Math.min(g.t,E);if(t>s)inner+='<div class="band work" style="left:'+(s-B)/60*px+'px;width:'+(t-s)/60*px+'px">出勤 '+tspan(e)+'</div>';}
+    zs.forEach(o=>{const p=zpos(o);inner+='<div class="zb" style="left:'+p.l+'px;width:'+p.w+'px;background:'+zc(o)+'"></div>';});
+    es.filter(o=>isShift(o.e)).forEach(o=>{
+      const s=Math.max(o.r.s,w0),t=Math.min(o.r.t,w1);
+      if(o.e.kind==='公休')inner+='<div class="band off" style="left:'+X(s)+'px;width:'+(X(t)-X(s))+'px">公休</div>';
+      else inner+='<div class="band work" style="left:'+X(s)+'px;width:'+(X(t)-X(s))+'px">出勤 '+tspan(o.e)+'</div>';
     });
     items.forEach(o=>{
-      const lb=(day>o.e.day?'◀ ':'')+o.e.kind+' '+o.e.title+(eEnd(o.e)>day?' ▶':'');
+      const lb=(o.r.s<w0?'◀ ':'')+o.e.kind+' '+o.e.title+(o.r.t>w1?' ▶':'');
       inner+='<div class="bar2" data-act="edit" data-id="'+o.e.id+'" title="'+esc(tspan(o.e))+'" style="left:'+o.left+'px;width:'+Math.max(10,o.wpx-1)+'px;top:'+(o.lane*32+2)+'px;background:'+(KCOL[o.e.kind]||'#6b7280')+'">'+(o.short?'':esc(lb))+'</div>';
     });
     co.forEach(o=>{
@@ -398,7 +449,7 @@ function ganttH(sh,days){
     h+='<div class="grow"><div class="gname">'+esc(m.name)+(m.work?'<div class="gs">'+esc(m.work)+'</div>':'')+(m.vendor?'<div class="gs">'+esc(m.vendor)+'</div>':'')+'</div><div class="gtl gbody" data-act="slot" data-m="'+m.id+'" style="width:'+W+'px;min-height:'+H+'px;background-size:'+px+'px 100%">'+inner+'</div></div>';
   });
   h+='</div></div>'+legend();
-  return h+'<p class="note">棒をタップで編集。空いている所をタップすると、その時間で新規登録します。短い予定は、棒の下に引き出し線で内容を出します。日をまたぐ予定は、前日からの続きに「◀」、翌日へ続くものに「▶」が付きます。</p>';
+  return h+'<p class="note">'+(cont?'日付をまたぐ予定も、1本の棒でつながって見えます（青い縦線が日付の境）。上の日付ボタンで、その日の位置へ移動します。':'1日ずつ表示です。日をまたぐ予定は、前日からの続きに「◀」、翌日へ続くものに「▶」が付きます。')+'棒をタップで編集、空いている所をタップするとその時間で新規登録します。短い予定は、棒の下に引き出し線で内容を出します。</p>';
 }
 function listH(sh,days){
   const mn=Object.fromEntries(sh.members.map(m=>[m.id,m.name]));
@@ -584,7 +635,10 @@ document.addEventListener('click',ev=>{
     case 'day':V.day=el.dataset.d;render();break;
     case 'zoom':V.px=V.px===56?88:V.px===88?36:56;render();break;
     case 'edit':entryP(el.dataset.id);break;
-    case 'slot':{const r=el.getBoundingClientRect(),min=Math.round(((ev.clientX-r.left)/V.px*60)/30)*30+sh.hs*60;const s=Math.min(min,sh.he*60-30);entryP(null,{m:el.dataset.m,start:mt(Math.max(s,sh.hs*60)),end:mt(Math.min(Math.max(s,sh.hs*60)+60,sh.he*60))});break;}
+    case 'slot':{const r=el.getBoundingClientRect(),m=GW.w0+Math.round(((ev.clientX-r.left)/V.px*60)/30)*30;entryP(null,Object.assign({m:el.dataset.m},presetAt(sh,m)));break;}
+    case 'zslot':{const r=el.getBoundingClientRect(),m=GW.w0+Math.round(((ev.clientX-r.left)/V.px*60)/30)*30;zoneP(null,presetAt(sh,m));break;}
+    case 'gmode':V.gmode=V.gmode==='cont'?'day':'cont';render();break;
+    case 'jump':{const i=dd(sh.start,el.dataset.d),w=document.querySelector('.gwrap');if(w)w.scrollTo({left:Math.max(0,(i*1440-GW.w0)/60*V.px),behavior:'smooth'});break;}
     case 'fab':if(V.screen==='home')sheetP(null);else entryP(null);break;
     case 'zadd':zoneP(null);break;
     case 'zedit':zoneP(el.dataset.id);break;
