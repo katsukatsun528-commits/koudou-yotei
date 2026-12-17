@@ -112,7 +112,7 @@ table.sf{border-collapse:collapse;min-width:100%}
 <input type="file" id="rfile" accept=".json,application/json" style="display:none">
 <script>
 /*CORE-START*/
-const VER='v1.2',VDATE='2026-12-17';
+const VER='v1.3',VDATE='2026-12-17';
 const KINDS=[{n:'移動',c:'#d98a1f'},{n:'作業',c:'#1f6f8b'},{n:'会議',c:'#7a5ea8'},{n:'休憩',c:'#7d8f69'},{n:'その他',c:'#6b7280'}];
 const KCOL=Object.fromEntries(KINDS.map(k=>[k.n,k.c]));
 const ZCOL={'黄':'#f6c945','赤':'#e8686a','青':'#5aa9e6','緑':'#6cc08b','灰':'#9aa3ad'};
@@ -489,7 +489,7 @@ function settingsH(){
 }
 
 /* ---------- パネル ---------- */
-function openP(h){$('#pn').innerHTML=h;$('#ov').classList.add('on');}
+function openP(h){$('#pn').innerHTML=h;$('#ov').classList.add('on');hsHint();}
 function closeP(){$('#ov').classList.remove('on');}
 let pend=null;
 function confirmP(msg,ok,fn,danger){pend=fn;$('#pn2').innerHTML='<h3>確認</h3><p>'+msg+'</p><div class="btns"><button class="btn'+(danger?' d':' p')+'" data-act="cok">'+ok+'</button><button class="btn" data-act="cno">やめる</button></div>';$('#ov2').classList.add('on');}
@@ -549,22 +549,23 @@ function mrow(m){return '<div class="mrow" data-mid="'+m.id+'"><div style="flex:
 function sheetP(sh){
   const n=!sh;
   const o=sh||{title:'',target:'',start:ds(new Date()),days:1,hs:8,he:19,members:[{id:uid(),name:'',work:'',vendor:''},{id:uid(),name:'',work:'',vendor:''}]};
-  const hrs=(a,b,sel)=>opts(Array.from({length:b-a+1},(_,i)=>[a+i,(a+i)+'時']),sel);
+  const hrs=(a,b,sel)=>opts(Array.from({length:b-a+1},(_,i)=>[a+i,(a+i>24?'翌'+(a+i-24):(a+i))+'時']),sel);
   openP('<div id="ent" data-sid="'+(n?'':sh.id)+'"><h3>'+(n?'予定表の作成':'予定表の設定')+'</h3>'+
   '<label>名前（例: 12月 店舗巡回 / ○○工事 工程）<input id="s-t" value="'+esc(o.title)+'"></label>'+
   '<label>対象（店舗名・現場名など）<input id="s-g" value="'+esc(o.target)+'"></label>'+
   '<div class="row2"><label>開始日<input type="date" id="s-d" value="'+o.start+'"></label><label>日数<select id="s-n">'+opts(Array.from({length:14},(_,i)=>[i+1,(i+1)+'日']),o.days)+'</select></label></div>'+
-  '<div class="row2"><label>表示 開始<select id="s-hs">'+hrs(0,23,o.hs)+'</select></label><label>表示 終了<select id="s-he">'+hrs(1,24,o.he)+'</select></label></div>'+
+  '<div class="row2"><label>表示 開始<select id="s-hs" onchange="hsHint()">'+hrs(0,23,o.hs)+'</select></label><label>表示する長さ<select id="s-len" onchange="hsHint()">'+Array.from({length:24},(_,k)=>[k+1,(k+1)+'時間']).map(a=>'<option value="'+a[0]+'"'+(a[0]===o.he-o.hs?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></label></div><p class="note" id="s-hint"></p>'+
   '<p class="note">夜間・早朝にかかる作業を見るときは、表示を 0時〜24時にします。</p>'+
   '<label>左の項目（名前・作業・業者名）</label><div id="mlist">'+o.members.map(mrow).join('')+'</div>'+
   '<div class="btns"><button class="btn" data-act="madd">＋ 行を追加</button></div>'+
   '<div class="err" id="f-err"></div><div class="btns"><button class="btn p" data-act="ssave">保存</button><button class="btn" data-act="pclose">閉じる</button>'+(n?'':'<button class="btn d" data-act="sdel">この予定表を削除</button>')+'</div></div>');
 }
+function hsHint(){if(!$('#s-hs'))return;const a=+$('#s-hs').value,b=a+(+$('#s-len').value),e=$('#s-hint');if(e)e.textContent='表示: '+a+'時 〜 '+(b>24?'翌'+(b-24):b)+'時（夜間の工事は長さを増やしてください。例: 20時から10時間 → 翌6時）';}
 function saveSheet(force){
   const sid=$('#ent').dataset.sid,title=$('#s-t').value.trim();
   if(!title)return err('名前を入れてください');
   const start=$('#s-d').value;if(!start)return err('開始日を入れてください');
-  const hs=+$('#s-hs').value,he=+$('#s-he').value;if(he<=hs)return err('表示の終了は開始より後にしてください');
+  const hs=+$('#s-hs').value,he=hs+(+$('#s-len').value);
   const rows=[...document.querySelectorAll('#mlist .mrow')];
   const mem=rows.filter(r=>!r.classList.contains('del')).map(r=>({id:r.dataset.mid,name:r.querySelector('.mn').value.trim(),work:r.querySelector('.mw').value.trim(),vendor:r.querySelector('.mv').value.trim()})).filter(m=>m.name);
   if(!mem.length)return err('左の項目を1行以上入れてください');
@@ -642,7 +643,7 @@ document.addEventListener('click',ev=>{
     case 'fab':if(V.screen==='home')sheetP(null);else entryP(null);break;
     case 'zadd':zoneP(null);break;
     case 'zedit':zoneP(el.dataset.id);break;
-    case 'zslot':{const r=el.getBoundingClientRect(),min=Math.round(((ev.clientX-r.left)/V.px*60)/30)*30+sh.hs*60,s=Math.max(sh.hs*60,Math.min(min,sh.he*60-30));zoneP(null,{start:mt(s),end:mt(Math.min(s+60,sh.he*60))});break;}
+    case 'zslot':{const r=el.getBoundingClientRect(),m=Math.max(GW.w0,Math.min(GW.w0+Math.round(((ev.clientX-r.left)/V.px*60)/30)*30,GW.w1-30)),p=presetAt(sh,m);zoneP(null,Object.assign({},p));break;}
     case 'zq':$('#z-t').value=el.dataset.v;break;
     case 'zsave':saveZone();break;
     case 'zdel':{const id=$('#ent').dataset.zid;confirmP('この時間帯を削除します。元に戻せません。','削除する',()=>{sh.zones=sh.zones.filter(x=>x.id!==id);save();closeC();closeP();render();},true);break;}
