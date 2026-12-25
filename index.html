@@ -113,8 +113,12 @@ table.sf{border-collapse:collapse;min-width:100%}
 <div id="toast"></div>
 <input type="file" id="rfile" accept=".json,application/json" style="display:none">
 <script>
+window.addEventListener('error',function(e){try{var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#fff4f2;color:#8a1c10;border:2px solid #c0392b;border-radius:10px;padding:10px;font:13px/1.5 sans-serif;word-break:break-all';document.body.appendChild(d);}d.textContent='エラー: '+(e.message||'不明')+' ('+(e.lineno||'?')+'行) この画面を撮って連絡してください。';}catch(x){}});
+window.addEventListener('unhandledrejection',function(e){try{var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:999;background:#fff4f2;color:#8a1c10;border:2px solid #c0392b;border-radius:10px;padding:10px;font:13px/1.5 sans-serif;word-break:break-all';document.body.appendChild(d);}d.textContent='エラー: '+(e.reason&&e.reason.message||e.reason||'不明')+' この画面を撮って連絡してください。';}catch(x){}});
+</script>
+<script>
 /*CORE-START*/
-const VER='v1.4',VDATE='2026-12-24';
+const VER='v1.4.1',VDATE='2026-12-24';
 const KINDS=[{n:'移動',c:'#d98a1f'},{n:'作業',c:'#1f6f8b'},{n:'会議',c:'#7a5ea8'},{n:'休憩',c:'#7d8f69'},{n:'その他',c:'#6b7280'}];
 const KCOL=Object.fromEntries(KINDS.map(k=>[k.n,k.c]));
 const ZCOL={'黄':'#f6c945','赤':'#e8686a','青':'#5aa9e6','緑':'#6cc08b','灰':'#9aa3ad'};
